@@ -33,3 +33,17 @@ Feature: Manage expenses
     When I click "Delete" on "To delete"
     Then "To delete" is removed from the list
     And "To keep" is still listed
+
+  @TC-008 @EX-32 @smoke
+  Scenario: Confirming delete removes the expense
+    Given an expense "Confirm me" exists
+    When I click "Delete" on "Confirm me"
+    And I confirm the delete prompt
+    Then the expense "Confirm me" no longer appears in the list
+
+  @TC-009 @EX-32
+  Scenario: Cancelling delete keeps the expense
+    Given an expense "Keep me" exists
+    When I click "Delete" on "Keep me"
+    And I cancel the delete prompt
+    Then the expense "Keep me" still appears in the list
