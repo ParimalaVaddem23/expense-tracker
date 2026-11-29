@@ -45,7 +45,8 @@ class ExpensePage {
     await this.submitBtn.click();
   }
 
-  async deleteExpense(text) {
+  async deleteExpense(text, { confirm = true } = {}) {
+    this.page.once('dialog', (dialog) => (confirm ? dialog.accept() : dialog.dismiss()));
     await this.rowFor(text).getByTestId('delete-btn').click();
   }
 
