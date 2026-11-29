@@ -36,7 +36,7 @@ test.describe('Expense Tracker UI', () => {
     await api.createOk(validExpense({ description: 'To delete' }));
     await api.createOk(validExpense({ description: 'To keep' }));
     await expensePage.goto();
-    await expensePage.deleteExpense('To delete');
+    await expensePage.deleteExpense('To delete', { confirm: true });
     await expect(expensePage.rowFor('To delete')).toHaveCount(0);
     await expect(expensePage.rowFor('To keep')).toHaveCount(1);
   });
@@ -67,5 +67,24 @@ test.describe('Expense Tracker UI', () => {
     await expensePage.goto();
     await expensePage.filterBy({ sort: 'amount_desc' });
     await expect(expensePage.rows.first()).toContainText('Large');
+  });
+
+  test('TC-008: confirm delete removes the expense @smoke', async ({ api, expensePage }) => {
+    await api.createOk(validExpense({ description: 'Confirm me' }));
+    await api.createOk(validExpense({ description: 'Other' }));
+    await expensePage.goto();
+    await expensePage.deleteExpense('Confirm me', { confirm: true });
+    await expect(expensePage.rowFor('Confirm me')).toHaveCount(0);
+    await expect(expensePage.rows).toHaveCount(1);
+    await expect(expensePage.rowFor('Other')).toHaveCount(1);
+  });
+
+  test('TC-009: cancel delete keeps the expense', async ({ api, expensePage }) => {
+    await api.createOk(validExpense({ description: 'Keep me' }));
+    await api.createOk(validExpense({ description: 'Other' }));
+    await expensePage.goto();
+    await expensePage.deleteExpense('Keep me', { confirm: false });
+    await expect(expensePage.rowFor('Keep me')).toHaveCount(1);
+    await expect(expensePage.rowFor('Other')).toHaveCount(1);
   });
 });
