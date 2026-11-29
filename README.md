@@ -27,6 +27,8 @@ npx playwright test --grep @smoke # tagged subset
 npm run test:report               # open the HTML report
 ```
 
+Smoke (verified in deployment): `SERVER_ENTRY=dist/src/server.js npx playwright test --grep @smoke`
+
 Playwright starts the app itself with `NODE_ENV=test` and `DB_PATH=./data/test.db`, which mounts
 `DELETE /api/test/reset`. An auto fixture calls it before every test so each test starts clean.
 Reports: `playwright-report/` (HTML) and `reports/junit.xml`.
@@ -55,4 +57,4 @@ Validation errors: `{ "error": "ValidationError", "details": [{ "field": "amount
 
 ## Traceability
 Gherkin scenario IDs (`@TC-001`) match the Playwright test titles (`TC-001: ...`).
-Add the Jira story key as a tag (for example `@EXP-12`) when you link them.
+Add the Jira story key as a tag (for example `@EX-32`) when you link them.
