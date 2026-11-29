@@ -75,7 +75,10 @@ function renderRow(e) {
   del.textContent = 'Delete';
   del.className = 'danger';
   del.dataset.testid = 'delete-btn';
-  del.onclick = () => removeExpense(e.id);
+  del.onclick = () => {
+    if (!window.confirm('Delete this expense?')) return;
+    removeExpense(e.id);
+  };
   actions.append(edit, ' ', del);
   tr.appendChild(actions);
   return tr;
