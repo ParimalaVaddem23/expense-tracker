@@ -58,13 +58,33 @@ describe('Expense repository (in-memory SQLite)', () => {
     repo.createExpense(make({ amount: 200.2, categoryId: 1 }));
     repo.createExpense(make({ amount: 50, categoryId: 2 }));
     repo.createExpense(make({ amount: 999, expenseDate: '2026-10-31' }));
-    const s = repo.summary('2026-11');
+    const s = repo.summary({ month: '2026-11' });
     expect(s.total).to.equal(350.3);
     expect(s.count).to.equal(3);
     expect(s.byCategory[0]).to.deep.include({ category: 'Food', total: 300.3, count: 2 });
   });
 
   it('returns an empty summary for a month with no data', () => {
-    expect(repo.summary('2020-01')).to.deep.equal({ month: '2020-01', total: 0, count: 0, byCategory: [] });
+    expect(repo.summary({ month: '2020-01' })).to.deep.equal({ month: '2020-01', total: 0, count: 0, byCategory: [] });
+  });
+
+  it('summarises only the filtered category', () => {
+    repo.createExpense(make({ amount: 100, categoryId: 1 }));
+    repo.createExpense(make({ amount: 40, categoryId: 2 }));
+    repo.createExpense(make({ amount: 60.5, categoryId: 2, expenseDate: '2026-11-20' }));
+    const s = repo.summary({ month: '2026-11', category: 2 });
+    expect(s.byCategory).to.have.length(1);
+    expect(s.byCategory[0]).to.deep.include({ category: 'Travel', total: 100.5, count: 2 });
+    expect(s.total).to.equal(100.5);
+    expect(s.count).to.equal(2);
+  });
+
+  it('summarises only expenses inside the from/to range', () => {
+    repo.createExpense(make({ amount: 10, expenseDate: '2026-11-01' }));
+    repo.createExpense(make({ amount: 20, expenseDate: '2026-11-15' }));
+    repo.createExpense(make({ amount: 30, expenseDate: '2026-11-30' }));
+    const s = repo.summary({ month: '2026-11', from: '2026-11-10', to: '2026-11-20' });
+    expect(s.total).to.equal(20);
+    expect(s.count).to.equal(1);
   });
 });

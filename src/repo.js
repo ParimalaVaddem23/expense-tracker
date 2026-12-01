@@ -65,15 +65,20 @@ function createRepo(db) {
     return { id: Number(info.lastInsertRowid), name };
   }
 
-  function summary(month) {
+  function summary({ month, category, from, to }) {
+    const where = ['substr(e.expense_date, 1, 7) = ?'];
+    const params = [month];
+    if (category) { where.push('e.category_id = ?'); params.push(category); }
+    if (from) { where.push('e.expense_date >= ?'); params.push(from); }
+    if (to) { where.push('e.expense_date <= ?'); params.push(to); }
     const byCategory = db
       .prepare(
         `SELECT c.name AS category, ROUND(SUM(e.amount), 2) AS total, COUNT(*) AS count
          FROM expenses e JOIN categories c ON c.id = e.category_id
-         WHERE substr(e.expense_date, 1, 7) = ?
+         WHERE ${where.join(' AND ')}
          GROUP BY c.id ORDER BY total DESC`
       )
-      .all(month);
+      .all(...params);
     const total = Math.round(byCategory.reduce((s, r) => s + r.total, 0) * 100) / 100;
     return { month, total, count: byCategory.reduce((s, r) => s + r.count, 0), byCategory };
   }

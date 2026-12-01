@@ -58,7 +58,7 @@ function createRouter(repo) {
     }
   });
 
-  r.get('/summary', validate(summaryQuerySchema, 'query'), (req, res) => res.json(repo.summary(req.valid.query.month)));
+  r.get('/summary', validate(summaryQuerySchema, 'query'), (req, res) => res.json(repo.summary(req.valid.query)));
 
   if (process.env.NODE_ENV === 'test') {
     r.delete('/test/reset', (req, res) => { repo.reset(); res.status(204).end(); });

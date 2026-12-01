@@ -56,7 +56,12 @@ module.exports = {
     '/api/summary': {
       get: {
         summary: 'Monthly summary',
-        parameters: [{ name: 'month', in: 'query', required: true, schema: { type: 'string', example: '2026-11' } }],
+        parameters: [
+          { name: 'month', in: 'query', required: true, schema: { type: 'string', example: '2026-11' } },
+          { name: 'category', in: 'query', schema: { type: 'integer' } },
+          { name: 'from', in: 'query', schema: { type: 'string', format: 'date' } },
+          { name: 'to', in: 'query', schema: { type: 'string', format: 'date' } },
+        ],
         responses: { 200: { description: 'Summary' }, 400: err('Validation error') },
       },
     },
