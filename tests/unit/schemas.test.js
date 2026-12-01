@@ -45,5 +45,23 @@ describe('Zod schemas', () => {
       expect(summaryQuerySchema.safeParse({ month: '2026-11-01' }).success).to.equal(false);
       expect(summaryQuerySchema.safeParse({}).success).to.equal(false);
     });
+
+    it('accepts an optional category filter', () => {
+      const r = summaryQuerySchema.safeParse({ month: '2026-11', category: '2' });
+      expect(r.success).to.equal(true);
+      expect(r.data.category).to.equal(2);
+    });
+
+    it('accepts an optional from/to range', () => {
+      const r = summaryQuerySchema.safeParse({ month: '2026-11', from: '2026-11-01', to: '2026-11-30' });
+      expect(r.success).to.equal(true);
+    });
+
+    it('rejects a range where from is after to', () => {
+      const r = summaryQuerySchema.safeParse({ month: '2026-11', from: '2026-11-30', to: '2026-11-01' });
+      expect(r.success).to.equal(false);
+      expect(r.error.issues[0].message).to.equal('from date must be on or before to date');
+      expect(r.error.issues[0].path).to.deep.equal(['from']);
+    });
   });
 });

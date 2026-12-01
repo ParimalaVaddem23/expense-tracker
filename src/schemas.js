@@ -35,8 +35,16 @@ const listQuerySchema = z.object({
   sort: z.enum(['date_desc', 'date_asc', 'amount_desc', 'amount_asc']).default('date_desc'),
 });
 
-const summaryQuerySchema = z.object({
-  month: z.string({ required_error: 'month is required (YYYY-MM)' }).regex(/^\d{4}-\d{2}$/, 'month must be YYYY-MM'),
-});
+const summaryQuerySchema = z
+  .object({
+    month: z.string({ required_error: 'month is required (YYYY-MM)' }).regex(/^\d{4}-\d{2}$/, 'month must be YYYY-MM'),
+    category: numericId.optional(),
+    from: isoDate.optional(),
+    to: isoDate.optional(),
+  })
+  .refine((q) => !q.from || !q.to || q.from <= q.to, {
+    message: 'from date must be on or before to date',
+    path: ['from'],
+  });
 
 module.exports = { expenseSchema, categorySchema, listQuerySchema, summaryQuerySchema };
