@@ -85,7 +85,11 @@ function renderRow(e) {
 }
 
 async function loadSummary() {
-  const s = await api(`/summary?month=${$('month-input').value}`);
+  const q = new URLSearchParams({ month: $('month-input').value });
+  if ($('filter-category').value) q.set('category', $('filter-category').value);
+  if ($('filter-from').value) q.set('from', $('filter-from').value);
+  if ($('filter-to').value) q.set('to', $('filter-to').value);
+  const s = await api(`/summary?${q}`);
   $('summary-total').textContent = s.total.toFixed(2);
   const chips = $('summary-breakdown');
   chips.innerHTML = '';
@@ -154,13 +158,25 @@ async function init() {
   resetForm();
   $('add-btn').onclick = submit;
   $('cancel-btn').onclick = resetForm;
-  $('apply-filter').onclick = loadExpenses;
-  $('clear-filter').onclick = () => {
+  $('apply-filter').onclick = async () => {
+    clearError();
+    try {
+      await refresh();
+    } catch (err) {
+      showError(err);
+    }
+  };
+  $('clear-filter').onclick = async () => {
     $('filter-category').value = '';
     $('filter-from').value = '';
     $('filter-to').value = '';
     $('filter-sort').value = 'date_desc';
-    loadExpenses();
+    clearError();
+    try {
+      await refresh();
+    } catch (err) {
+      showError(err);
+    }
   };
   $('month-input').onchange = loadSummary;
   await refresh();
