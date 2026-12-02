@@ -3,3 +3,8 @@ data/
 playwright-report/
 test-results/
 reports/
+dist/
+.env
+.env.*
+*.bak
+*.bak.*
