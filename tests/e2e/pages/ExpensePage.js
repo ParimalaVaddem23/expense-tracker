@@ -11,6 +11,8 @@ class ExpensePage {
     this.cancelBtn = page.getByTestId('cancel-btn');
     this.formError = page.getByTestId('form-error');
     this.formTitle = page.getByTestId('form-title');
+    this.newCategoryInput = page.getByTestId('new-category-input');
+    this.addCategoryBtn = page.getByTestId('add-category-btn');
     this.rows = page.getByTestId('expense-row');
     this.emptyState = page.getByTestId('empty-state');
     this.total = page.getByTestId('summary-total');
@@ -35,6 +37,12 @@ class ExpensePage {
   async addExpense(data) {
     await this.fillForm(data);
     await this.submitBtn.click();
+  }
+
+  async createCategory(name) {
+    await this.newCategoryInput.fill(name);
+    await this.addCategoryBtn.click();
+    await expect(this.category.locator('option', { hasText: name })).toHaveCount(1);
   }
 
   rowFor(text) { return this.rows.filter({ hasText: text }); }
