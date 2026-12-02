@@ -34,6 +34,24 @@ async function loadCategories() {
   });
 }
 
+async function createCategory() {
+  clearError();
+  const input = $('new-category-input');
+  const name = input.value.trim();
+  if (!name) {
+    showError({ message: 'Category name is required' });
+    return;
+  }
+  try {
+    const created = await api('/categories', { method: 'POST', body: JSON.stringify({ name }) });
+    await loadCategories();
+    $('category-select').value = created.id;
+    input.value = '';
+  } catch (err) {
+    showError(err);
+  }
+}
+
 async function loadExpenses() {
   const q = new URLSearchParams();
   if ($('filter-category').value) q.set('category', $('filter-category').value);
@@ -150,6 +168,7 @@ async function init() {
   await loadCategories();
   resetForm();
   $('add-btn').onclick = submit;
+  $('add-category-btn').onclick = createCategory;
   $('cancel-btn').onclick = resetForm;
   $('apply-filter').onclick = loadExpenses;
   $('clear-filter').onclick = () => {
