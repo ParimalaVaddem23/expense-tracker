@@ -11,6 +11,8 @@ class ExpensePage {
     this.cancelBtn = page.getByTestId('cancel-btn');
     this.formError = page.getByTestId('form-error');
     this.formTitle = page.getByTestId('form-title');
+    this.newCategoryInput = page.getByTestId('new-category-input');
+    this.addCategoryBtn = page.getByTestId('add-category-btn');
     this.rows = page.getByTestId('expense-row');
     this.emptyState = page.getByTestId('empty-state');
     this.total = page.getByTestId('summary-total');
@@ -23,6 +25,11 @@ class ExpensePage {
   async goto() {
     await this.page.goto('/');
     await expect(this.page.locator('body[data-ready="true"]')).toBeAttached();
+  }
+
+  async addCategory(name) {
+    await this.newCategoryInput.fill(name);
+    await this.addCategoryBtn.click();
   }
 
   async fillForm({ amount, category, date, description }) {
