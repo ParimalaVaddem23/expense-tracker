@@ -5,6 +5,8 @@ class ExpensePage {
     this.page = page;
     this.amount = page.getByTestId('amount-input');
     this.category = page.getByTestId('category-select');
+    this.newCategoryInput = page.getByTestId('new-category-input');
+    this.addCategoryBtn = page.getByTestId('add-category-btn');
     this.date = page.getByTestId('date-input');
     this.description = page.getByTestId('description-input');
     this.submitBtn = page.getByTestId('add-btn');
@@ -30,6 +32,14 @@ class ExpensePage {
     if (category) await this.category.selectOption({ label: category });
     if (date) await this.date.fill(date);
     if (description !== undefined) await this.description.fill(description);
+  }
+
+  categoryOption(name) { return this.category.locator('option', { hasText: name }); }
+
+  async createCategory(name) {
+    await this.newCategoryInput.fill(name);
+    await this.addCategoryBtn.click();
+    await expect(this.categoryOption(name)).toHaveCount(1);
   }
 
   async addExpense(data) {
