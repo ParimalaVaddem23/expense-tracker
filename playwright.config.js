@@ -25,7 +25,7 @@ module.exports = defineConfig({
     { name: 'ui-chromium', testMatch: /.*\.ui\.spec\.js/, use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: `npx cross-env NODE_ENV=test DB_PATH=./data/test.db PORT=${PORT} node src/server.js`,
+    command: `npx cross-env NODE_ENV=test DB_PATH=./data/test.db PORT=${PORT} node ${process.env.SERVER_ENTRY || 'src/server.js'}`,
     url: `http://localhost:${PORT}/api/health`,
     reuseExistingServer: false,
     timeout: 30_000,
