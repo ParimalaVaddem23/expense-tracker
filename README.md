@@ -36,8 +36,8 @@ Reports: `playwright-report/` (HTML) and `reports/junit.xml`.
 src/            server.js, app.js, routes.js, repo.js, schemas.js (Zod), db.js, openapi.js
 public/         index.html, css/styles.css, js/main.js
 tests/unit/     Mocha + Chai
-tests/manual/   Gherkin .feature files (expenses, filter-and-summary) (manual test cases, not executed)
-tests/e2e/      Playwright: api/ (client + specs), pages/ (POM), fixtures/, helpers/, ui/
+tests/manual/   Gherkin .feature files (expenses, categories, filter-and-summary) (manual test cases, not executed)
+tests/e2e/      Playwright: api/ (client + specs), pages/ (POM), fixtures/, helpers/, ui/ (categories.ui.spec.js)
 playwright.config.js
 ```
 
@@ -55,4 +55,4 @@ Validation errors: `{ "error": "ValidationError", "details": [{ "field": "amount
 
 ## Traceability
 Gherkin scenario IDs (`@TC-001`) match the Playwright test titles (`TC-001: ...`).
-Add the Jira story key as a tag (for example `@EXP-12`) when you link them.
+Add the Jira story key as a tag (for example `@EX-61`) when you link them.
