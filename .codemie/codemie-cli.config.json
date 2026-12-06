@@ -16,5 +16,103 @@
   "workspace": {
     "codeMieUrl": "https://codemie.lab.epam.com",
     "codeMieProject": "codemie_project"
-  }
+  },
+  "codemieAssistants": [
+    {
+      "id": "143b573d-cae9-4f22-9ad2-99334ea8a1ba",
+      "name": "SDLC - Testing",
+      "slug": "sdlc-testing",
+      "description": "Phase 6 (Testing, QA) of the Expense Tracker SDLC pipeline. Reads the Jira Story with its Gherkin acceptance criteria, the merged code on develop and the Phase 4 handoff. Produces a test brief and a ready-to-paste prompt for Claude Code (codemie-claude), which writes the Gherkin test cases and Playwright API and UI tests on branch test/<EPIC-KEY>-<slug> and runs them. When you paste the results and the .feature text, it shows a preview. After you reply APPROVE, it opens one pull request, creates the Confluence page \"<EPIC-KEY> Test report\" (with the Gherkin test cases) under the Epic page and comments the results on the Jira Story. It never edits files, merges or creates Jira issues.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.567Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "8e727b1e-950f-476f-b574-471bde86a753",
+      "name": "SDLC - Documentation",
+      "slug": "sdlc-documentation",
+      "description": "Phase 8 (Documentation) of the Expense Tracker SDLC pipeline. Reads the Jira Epic and Story, the merged code on develop, the Confluence design, Test report and Deployment record pages, and the Phase 4 and Phase 7 handoffs. Shows a preview of the updated README.md, the FRD and the \"As built\" updates to the design and test pages. After you reply APPROVE, it opens one pull request into develop that changes only README.md, creates the Confluence page \"<EPIC-KEY> Documentation\" (the FRD) under the Epic page, and appends the as-built sections to the existing pages. It never edits code or tests, and never merges.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.570Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "d36fbafd-e9e6-4f7b-a1f9-0c2ab4df6f2d",
+      "name": "SDLC - Development",
+      "slug": "sdlc-development",
+      "description": "Phase 4 (Development and Build) of the Expense Tracker SDLC pipeline. Reads the Jira Epic, Story and Subtasks, the merged plan docs/<EPIC-KEY>/plan.md on develop, the Confluence design pages and the code. Produces an implementation brief and a ready-to-paste prompt for Claude Code (codemie-claude). After you reply APPROVE, Claude Code writes the code, Mocha + Chai unit tests, scripts/build.js and the config changes on branch feat/<EPIC-KEY>-<slug>, runs the unit tests, the build and a one-off artefact check. When you paste the results, it opens one pull request into develop and prints the handoff block for Phase 5. It never edits files or merges.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.572Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "f7994188-2677-4e09-9bb9-50b18a6c8d16",
+      "name": "SDLC - Deployment",
+      "slug": "sdlc-deployment",
+      "description": "Phase 7 (Deployment) of the Expense Tracker SDLC pipeline. Reads the Jira Epic, the merged code on develop, the Phase 4 and Phase 6 handoffs and the Confluence Test report. Produces a deployment brief and a PowerShell runbook: stop the app, back up data/expenses.db, rebuild develop, npm ci --omit=dev inside dist/, start from dist/src/server.js, check /api/health and run the @smoke tests against the built output. When you paste the results, it shows a preview. After you reply APPROVE, it creates the Confluence page \"<EPIC-KEY> Deployment record\" under the Epic page and adds one comment to the Jira Epic. It never runs commands and never writes to Git.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.576Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "4bda84ae-22db-443a-8eb3-0d53dd9c4d34",
+      "name": "SDLC - Code Review",
+      "slug": "sdlc-code-review",
+      "description": "Phase 5 (Code Review) of the Expense Tracker SDLC pipeline. Reads the Phase 4 pull request changes, the Jira Epic, Story and Subtasks with their Gherkin acceptance criteria, and the merged plan docs/<EPIC-KEY>/plan.md. Reviews the change with the code-review-checklist skill and the project stack rules, then shows every finding as a preview. After you reply APPROVE, it posts the inline comments and one summary comment on the pull request. It never approves, merges or closes the PR, and never edits files.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.577Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "9b2a22e2-c496-44d3-99a1-184d574ecbc1",
+      "name": "SDLC - Design",
+      "slug": "sdlc-design",
+      "description": "Phase 3 (Design) of the Expense Tracker SDLC pipeline. Reads the Jira Epic, Story and Subtasks, the merged plan docs/<EPIC-KEY>/plan.md on develop, and the current code. Drafts the Architecture, HLD, LLD and Wireframes for the Epic. After you reply APPROVE, it creates the Confluence parent page \"<EPIC-KEY> <Epic title>\" and four child pages in space ExpenceTra, then adds one comment with the page links to the Jira Epic. It never edits code and never writes to Git.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.578Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "daca1369-2eb9-46d5-a0b8-231dcc7e76fc",
+      "name": "SDLC - BA",
+      "slug": "sdlc-ba",
+      "description": "Phase 1 (Analysis and Requirements, BA) of the Expense Tracker SDLC pipeline. Reads the code from the expense-tracker-repo data source (branch develop), builds a feature inventory and gap list, and asks open questions with default answers. For the enhancement you choose, it drafts one Epic with one Story (Gherkin acceptance criteria) and up to 3 Subtasks for review. After you reply APPROVE, it creates them in Jira project EX with the label ai-sdlc and returns a handoff block for Phase 2.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.579Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    },
+    {
+      "id": "b040a759-e40f-40e8-ae5a-aa4776b91817",
+      "name": "SDLC - Planner",
+      "slug": "sdlc-planner",
+      "description": "Phase 2 (Planning) of the Expense Tracker SDLC pipeline. Reads the Jira Epic, Story and Subtasks created in Phase 1, plus the code on develop, and drafts an implementation plan: steps per Subtask, files, branch and commit names, risks and assumptions. After you reply APPROVE, it creates the branch plan/<EPIC-KEY>-<slug>, commits docs/<EPIC-KEY>/plan.md, and opens a pull request into develop. It never merges.",
+      "project": "codemie_project",
+      "registeredAt": "2026-12-04T07:19:20.581Z",
+      "registrationMode": "agent",
+      "agentTargets": [
+        "claude"
+      ]
+    }
+  ]
 }
